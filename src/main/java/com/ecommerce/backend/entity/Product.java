@@ -21,6 +21,7 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String category;
 
     @NotBlank(message = "Product name is required")
     private String name;
@@ -30,7 +31,13 @@ public class Product {
     @NotNull(message = "Price is required")
     @DecimalMin(value = "0.01", message = "Price must be greater than zero")
     private BigDecimal price;
+    public String getCategory() {
+    return category;
+}
 
+public void setCategory(String category) {
+    this.category = category;
+}
     @NotNull(message = "Stock quantity is required")
     @Min(value = 0, message = "Stock quantity cannot be negative")
     private Integer stockQuantity;
